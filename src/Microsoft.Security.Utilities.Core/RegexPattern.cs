@@ -193,9 +193,16 @@ public class RegexPattern
 
         if (Signatures != null)
         {
+            // Signatures must honor the case sensitivity of the regex they gate,
+            // otherwise case variants that the regex would match are never scanned.
+            StringComparison signatureComparison =
+                (RegexOptions & RegexOptions.IgnoreCase) != 0 || Pattern.IndexOf("(?i", StringComparison.Ordinal) != -1
+                    ? StringComparison.OrdinalIgnoreCase
+                    : StringComparison.Ordinal;
+
             foreach (string sniffLiteral in Signatures)
             {
-                if (input.IndexOf(sniffLiteral, StringComparison.Ordinal) != -1)
+                if (input.IndexOf(sniffLiteral, signatureComparison) != -1)
                 {
                     runRegexes = true;
                     break;

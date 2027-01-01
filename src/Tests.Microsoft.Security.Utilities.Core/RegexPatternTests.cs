@@ -469,6 +469,22 @@ public class RegexPatternTests
     }
 
     [TestMethod]
+    public void RegexPatterns_GetDetections_MatchesSignaturesCaseInsensitively_WhenPatternIsCaseInsensitive()
+    {
+        var signatures = new HashSet<string>(new[] { "key=" });
+        var inlinePattern = new RegexPattern(Id, Name, Label, DetectionMetadata.Identifiable, "(?i)key=abc", signatures: signatures);
+        var optionPattern = new RegexPattern(Id, Name, Label, DetectionMetadata.Identifiable, "key=abc", signatures: signatures, regexOptions: RegexOptions.IgnoreCase);
+        var scopedPattern = new RegexPattern(Id, Name, Label, DetectionMetadata.Identifiable, "(?i:key=)abc", signatures: signatures);
+        var caseSensitivePattern = new RegexPattern(Id, Name, Label, DetectionMetadata.Identifiable, "KEY=ABC", signatures: signatures);
+
+        inlinePattern.GetDetections("KEY=ABC", generateCrossCompanyCorrelatingIds: false).Count().Should().Be(1);
+        optionPattern.GetDetections("Key=Abc", generateCrossCompanyCorrelatingIds: false).Count().Should().Be(1);
+        scopedPattern.GetDetections("KEY=abc", generateCrossCompanyCorrelatingIds: false).Count().Should().Be(1);
+        caseSensitivePattern.GetDetections("KEY=ABC", generateCrossCompanyCorrelatingIds: false).Count().Should().Be(0,
+            because: "signatures remain case-sensitive for case-sensitive patterns");
+    }
+
+    [TestMethod]
     public void RegexPatterns_RaisesArgumentException_OnNullPattern()
     {
         Assert.ThrowsException<ArgumentNullException>(() =>

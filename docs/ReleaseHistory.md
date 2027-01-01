@@ -14,6 +14,7 @@
 
 # Unreleased
 - BRK: Replace the .NET 8 and .NET 9 targets with .NET 10. The .NET Standard 2.0 target remains available, but .NET 8 and .NET 9 consumers lose APIs that were only present in the .NET-specific assemblies.
+- FNS: `RegexPattern` signature pre-filtering now honors case-insensitive patterns (`RegexOptions.IgnoreCase` or an inline `(?i` modifier), so `SEC101/060.LooseSasSecret` and `SEC101/105.AzureMessagingLegacyCredentials` detect upper- and mixed-case variants. `SEC101/060` now uses `dsas_secret=` instead of `ret=` as a signature.
 - DEP: Update build-only Microsoft.SourceLink.GitHub to 10.0.111 to resolve CVE-2026-62900 in its Microsoft.Build.Tasks.Git dependency.
 
 # 1.21.0 - 10/15/2025

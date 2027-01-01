@@ -33,6 +33,8 @@ namespace Microsoft.Security.Utilities
         public override IEnumerable<string> GenerateTruePositiveExamples()
         {
             yield return $"Endpoint=sb://doesnotexist.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey={WellKnownRegexPatterns.RandomBase64(43)}=";
+            yield return $"Endpoint=sb://doesnotexist.SERVICEBUS.WINDOWS.NET/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey={WellKnownRegexPatterns.RandomBase64(43)}=";
+            yield return $"Endpoint=sb://doesnotexist.ServiceBus.Windows.Net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey={WellKnownRegexPatterns.RandomBase64(43)}=";
         }
     }
 }

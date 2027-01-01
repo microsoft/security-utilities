@@ -14,7 +14,7 @@ namespace Microsoft.Security.Utilities
             Label = "a loose SAS HMAC";
             DetectionMetadata = DetectionMetadata.HighEntropy | DetectionMetadata.MediumConfidence;
             Pattern = @$"(?i)(?:^|[?;&])(?:dsas_secret|sig)=(?P<refine>[0-9a-z\/+%]{{43,129}}(?:=|%3d))";
-            Signatures = new HashSet<string>(new[] { "sig=", "ret=" });
+            Signatures = new HashSet<string>(new[] { "sig=", "dsas_secret=" });
         }
 
         public override Version CreatedVersion => Releases.Version_01_04_24;
@@ -26,6 +26,9 @@ namespace Microsoft.Security.Utilities
         {
             yield return $"dsas_secret={WellKnownRegexPatterns.RandomBase64(43)}=";
             yield return $"sig={WellKnownRegexPatterns.RandomBase64(43)}%3d";
+            yield return $"DSAS_SECRET={WellKnownRegexPatterns.RandomBase64(43)}=";
+            yield return $"https://example.invalid/item?Dsas_SecRet={WellKnownRegexPatterns.RandomBase64(43)}=";
+            yield return $"https://example.invalid/item?SIG={WellKnownRegexPatterns.RandomBase64(43)}%3D";
 
             // A pathological example where the base64 encoded signature comprises nothing
             // but forward slashes or plus signs. This extremely unlikely case accounts for
