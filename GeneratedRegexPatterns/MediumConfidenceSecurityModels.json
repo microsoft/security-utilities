@@ -46,7 +46,7 @@
     "Pattern": "(?i)(?:^|[?;&])(?:dsas_secret|sig)=(?P<refine>[0-9a-z\\/+%]{43,129}(?:=|%3d))",
     "Signatures": [
       "sig=",
-      "ret="
+      "dsas_secret="
     ],
     "CreatedVersion": "1.4.24",
     "LastUpdatedVersion": "1.4.24"
